@@ -18,8 +18,21 @@ def emit():
         f.write(LINE + "\n")
 
 
+def confirm():
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        content = f.read()
+    if content != LINE + "\n":
+        raise SystemExit(1)
+
+
+def report():
+    print(f"chars: {len(LINE)}")
+
+
 def main():
     emit()
+    confirm()
+    report()
 
 
 if __name__ == "__main__":
